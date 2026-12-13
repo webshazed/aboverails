@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archangel</title>
+<meta name="claude:search" content="A one-page website for Archangel, a proposed checking layer that sits above the world's payment rails and checks cross-border payments before money moves. It explains the problem, how a check works, its design rules, who it is for and how to get in touch. An ice-blue page with dark ink type, one hot pink accent and an illustration of payment rails crossing borders beneath a checking band. A landing page or scheme homepage.">
+<meta name="description" content="Archangel is a proposed checking layer above the world's payment rails. Before money moves, it checks a cross-border payment at every border on its route. Answers travel; customer records never do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3b5866,#9fc0cc);--line:light-dark(#9cc4d2,#21475a);--card:light-dark(#ecf8fb,#0b2f3e);--pink:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px);max-width:22ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.mark{font:500 22px "Space Grotesk",sans-serif;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;display:inline-block;padding:10px 0}
+@media(max-width:560px){nav ul{gap:14px}nav ul a{font-size:14px}}
+</style>
+<nav aria-label="Main">
+  <a class="mark" href="#top">Archangel</a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#who">Who it's for</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,52px);max-width:16ch}
+.hero .lead{font-size:17px;margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.status{margin-top:24px;font-size:14px;display:flex;gap:10px;align-items:baseline}
+.status b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}
+.art svg{width:100%;height:auto;display:block}
+.art text{font-family:Inter,sans-serif;fill:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>A check that crosses every border a payment does</h1>
+      <p class="lead">Archangel is a proposed checking layer above the world's payment rails. Before money moves, it asks at each border on the route whether anyone has a reason to stop it, and brings back one answer. Answers travel between institutions. Customer records never do.</p>
+      <div class="cta">
+        <a class="btn main" href="mailto:contact@aboverails.com">Talk to us</a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+      <p class="status soft"><b></b>Concept stage: looking for regulators, payment networks and firms for a first pilot corridor.</p>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 480 336" role="img" aria-label="One payment changes rails twice on its way across two borders. Archangel sits above the rails and checks it at each border.">
+        <rect x="12" y="24" width="456" height="58" rx="29" fill="var(--pink)" fill-opacity=".13" stroke="var(--pink)" stroke-width="2"/>
+        <text x="36" y="60" font-size="19" font-weight="600">Archangel</text>
+        <g stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6">
+          <line x1="230" y1="96" x2="230" y2="300"/><line x1="350" y1="96" x2="350" y2="300"/>
+        </g>
+        <text x="236" y="112" font-size="14" fill-opacity=".7">border</text>
+        <text x="356" y="112" font-size="14" fill-opacity=".7">border</text>
+        <g><line x1="112" y1="140" x2="468" y2="140" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="137" x2="468" y2="137" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="143" x2="468" y2="143" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="186" x2="468" y2="186" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="183" x2="468" y2="183" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="189" x2="468" y2="189" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="232" x2="468" y2="232" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="229" x2="468" y2="229" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="235" x2="468" y2="235" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="278" x2="468" y2="278" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="275" x2="468" y2="275" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="281" x2="468" y2="281" stroke="var(--ink)" stroke-width="1.6"/></g>
+        <g font-size="15" font-weight="600">
+          <text x="12" y="145">Wire</text><text x="12" y="191">Card</text><text x="12" y="237">Instant</text><text x="12" y="283">Remittance</text>
+        </g>
+        <path d="M112 232H222L246 140H342L366 278H452" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M452 270l14 8-14 8z" fill="var(--pink)"/>
+        <circle cx="112" cy="232" r="7" fill="var(--pink)"/>
+        <g stroke="var(--pink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round">
+          <line x1="230" y1="66" x2="230" y2="226"/><line x1="350" y1="66" x2="350" y2="134"/>
+        </g>
+        <g>
+          <circle cx="230" cy="53" r="12" fill="var(--pink)"/><path d="M224 53l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="350" cy="53" r="12" fill="var(--pink)"/><path d="M344 53l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="248" y="58" font-size="14">release</text><text x="368" y="58" font-size="14">release</text>
+        <text x="112" y="324" font-size="14" fill-opacity=".75">One payment, three rails, two checks</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.gap{background:var(--ink);color:var(--bg)}
+.fig{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;margin-top:28px;padding-bottom:28px;border-bottom:1px solid currentColor}
+.fig strong{font:500 clamp(44px,7vw,80px)/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.fig p{font-size:17px;max-width:40ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.three p{margin-top:10px}
+.close{margin-top:36px;font-size:18px;max-width:60ch}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band gap" aria-labelledby="gap-h">
+  <div class="wrap">
+    <h2 id="gap-h">Every check stops at a border. Criminals cross there.</h2>
+    <div class="fig">
+      <strong>USD 2–5 trillion</strong>
+      <p>is laundered each year, and only about 1% is seized, according to the <a href="https://www.bis.org/innovation_hub/projects/posters/IH-project-AURORA_PHASE_2.pdf">BIS Innovation Hub</a>.</p>
+    </div>
+    <div class="three">
+      <div><h3>Name checks are domestic</h3><p>Checking the recipient's name against the account works well inside one country's scheme. Across borders, checking a payment before it moves is still rare.</p></div>
+      <div><h3>Intelligence sharing is national</h3><p>Countries are building platforms where firms share red flags on suspect accounts. Those platforms rarely talk to each other.</p></div>
+      <div><h3>Each network sees only itself</h3><p>Card networks, wire messaging and instant payment schemes each score their own traffic. Money that changes rails leaves its trail in pieces.</p></div>
+    </div>
+    <p class="close">The weakest link is often a smaller payment, e-money or remittance firm, outside the bank groups where intelligence is pooled. That is where criminals route money.</p>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 20px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;margin-bottom:12px}
+.steps li.end::before{background:var(--pink);color:#fff}
+.steps h3{font-size:17px}
+.steps p{margin-top:6px;font-size:15px}
+.answer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;font-size:17px}
+.pill{border-radius:999px;padding:6px 14px;font-weight:600;border:2px solid var(--ink)}
+.pill.go{background:var(--ink);color:var(--bg)}
+.pill.stop{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:980px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:8px;padding:16px}.steps li::before{grid-row:span 2;margin:0}}
+</style>
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">A check follows the payment out and brings one answer back</h2>
+    <p class="soft" style="margin-top:16px;font-size:17px">It runs in the moments before a payment is released, and is designed to answer within the payment's own time limit.</p>
+    <ol class="steps">
+      <li><h3>The sending firm asks</h3><p>Should this payment go to this account? It adds its own view of its customer as a score, not a record.</p></li>
+      <li><h3>Its country adds what it knows</h3><p>A national hub adds name checks and domestic fraud and mule flags.</p></li>
+      <li><h3>Regional hubs carry it across</h3><p>They route the question to the destination country and add patterns seen on other corridors.</p></li>
+      <li><h3>The destination country adds its view</h3><p>Its national hub adds local flags, then asks the receiving firm.</p></li>
+      <li class="end"><h3>The receiving firm answers</h3><p>Does the account exist, does the name match, does it behave like a mule account?</p></li>
+    </ol>
+    <div class="answer"><span>The answer comes back as</span><span class="pill go">release</span><span class="pill">hold for review</span><span class="pill stop">stop</span><span>with reasons the firm can act on.</span></div>
+  </div>
+</section>
+
+<style>
+.rules{background:var(--card);border-block:1px solid var(--line)}
+.rules dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 32px;margin:32px 0 0}
+.rules dt{font:500 21px/1.2 "Space Grotesk",sans-serif}
+.rules dd{margin:8px 0 0}
+</style>
+<section class="band rules" aria-labelledby="rules-h">
+  <div class="wrap">
+    <h2 id="rules-h">Six rules Archangel is built on</h2>
+    <dl>
+      <div><dt>Rail-neutral</dt><dd>The same check whatever carries the money: wire, card network, instant payment or remittance. A payment that changes rails keeps one reference.</dd></div>
+      <div><dt>Answers, not records</dt><dd>Firms answer questions with scores. Customer records stay with the firm that holds them.</dd></div>
+      <div><dt>Open to smaller firms</dt><dd>Payment, e-money and remittance firms join on the same terms as banks.</dd></div>
+      <div><dt>Auditable at every step</dt><dd>Every question and answer is logged, so a regulator can see why a payment was held.</dd></div>
+      <div><dt>Fair by design</dt><dd>Scores rest on accounts and behaviour, never nationality or corridor alone. False-positive rates are published.</dd></div>
+      <div><dt>Adds to existing duties</dt><dd>Each firm keeps its own anti-money-laundering obligations. Archangel gives it better information, not cover.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.who article{border-top:4px solid var(--ink);padding-top:16px}
+.who article:first-child{border-color:var(--pink)}
+.who p{margin-top:10px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">Built for the people who have to make cross-border payments safe</h2>
+    <div class="who">
+      <article><h3>Regulators</h3><p>A working route to the cross-border recipient checks and fraud sharing that existing rules already ask for. FATF's revised standard on payment transparency expects tools such as recipient verification by the end of 2030 (<a href="https://www.fatf-gafi.org/en/publications/Fatfrecommendations/update-Recommendation-16-payment-transparency-june-2025.html">FATF</a>).</p></article>
+      <article><h3>Payment networks</h3><p>Your risk signals reach the legs of a payment you cannot see today, and are paid for when used. Archangel never sells a competing score.</p></article>
+      <article><h3>Payment firms</h3><p>The protection the largest banks share among themselves, open to payment, e-money and remittance firms. Better evidence when a scam claim is disputed.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.now{background:var(--card);border-top:1px solid var(--line)}
+.now .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.now .grid p{margin-top:8px}
+@media(max-width:760px){.now .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band now" aria-labelledby="now-h">
+  <div class="wrap">
+    <h2 id="now-h">Starting with one corridor</h2>
+    <div class="grid">
+      <div><h3>The pilot</h3><p>One corridor, two regulators and a closed group of firms, free for firms to join. It runs in three stages: synthetic data first, then checks on live payments that firms do not yet act on, then live running. Results are published, whatever they show.</p></div>
+      <div><h3>Governance</h3><p>An independent scheme company will own the rules. No participant may control it, and regulators are invited to observe.</p></div>
+      <div><h3>Founding technology partner</h3><p><a href="https://www.complix.co.uk">CompliX</a>, a financial crime intelligence platform for payment, e-money and remittance firms, is building the first version.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--pink);color:#fff}
+.contact h2{max-width:24ch}
+.contact .mail{display:inline-block;margin-top:24px;font:500 clamp(24px,4vw,40px)/1.1 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.contact p{margin-top:14px;font-size:17px}
+.contact a:focus-visible{outline-color:#fff}
+</style>
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Interested in the first pilot?</h2>
+    <p>Regulators, payment networks and payment firms can write to us at:</p>
+    <a class="mail" href="mailto:contact@aboverails.com">contact@aboverails.com</a>
+  </div>
+</section>
+
+<style>
+footer{padding:28px max(5vw,16px);font-size:14px}
+footer p{max-width:90ch}
+footer p+p{margin-top:8px}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Archangel is being developed by DiligX Ltd, trading as CompliX. Registered in England and Wales, company number 17152657. Registered office: Royal Institution, 24 Colquitt Street, Liverpool, L1 4DE.</p>
+    <p class="soft">© 2026 DiligX Ltd.</p>
+  </div>
+</footer>
+
+</body>
+</html>

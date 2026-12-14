@@ -4,236 +4,508 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archangel</title>
-<meta name="claude:search" content="A one-page website for Archangel, a proposed checking layer that sits above the world's payment rails and checks cross-border payments before money moves. It explains the problem, how a check works, its design rules, who it is for and how to get in touch. An ice-blue page with dark ink type, one hot pink accent and an illustration of payment rails crossing borders beneath a checking band. A landing page or scheme homepage.">
-<meta name="description" content="Archangel is a proposed checking layer above the world's payment rails. Before money moves, it checks a cross-border payment at every border on its route. Answers travel; customer records never do.">
+<meta name="claude:search" content="The homepage for Archangel, a proposed checking layer that sits above the world's payment rails and checks cross-border payments before money moves. It explains the problem, walks through an illustrative check you can switch between release, hold and stop, lists the scheme's six rules, who it is for and the pilot, with contact links. Warm paper-grey and near-black sections with one orange accent, Inter Tight headings and monospace labels. A landing page or scheme homepage.">
+<meta name="description" content="Archangel is a proposed checking layer above the world's payment rails. Before money moves, it checks a cross-border payment at every border on its route. Answers travel; customer records stay where they are.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3b5866,#9fc0cc);--line:light-dark(#9cc4d2,#21475a);--card:light-dark(#ecf8fb,#0b2f3e);--pink:#ff2e7e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4.2vw,44px);max-width:22ch}
-h3{font-size:20px;line-height:1.2}
-p{margin:0;max-width:68ch}
-a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-.soft{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+:root{color-scheme:light;--paper:#F3F2EE;--paper2:#E9E7E1;--ink:#0E1014;--line:#D8D5CC;--line2:#E4E2DC;--muted:#5E6168;--body:#4B4F57;--sub:#3F4147;--text2:#2A2D33;--accent:#FF5B1F;--display:"Inter Tight",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--ink);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.8}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600}
+h2{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.wrap{max-width:1376px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec{padding-block:clamp(80px,9vw,128px)}
+.sec>.wrap{display:flex;flex-wrap:wrap;gap:32px 48px}
+.sec .label{flex:1 1 180px;padding-top:12px}
+.sec .body{flex:999 1 640px;display:flex;flex-direction:column;gap:56px}
+.lead{font-size:19px;line-height:1.55;color:var(--body);max-width:40em}
+@keyframes ar-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
-.mark{font:500 22px "Space Grotesk",sans-serif;text-decoration:none}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;font-weight:600;font-size:15px;display:inline-block;padding:10px 0}
-@media(max-width:560px){nav ul{gap:14px}nav ul a{font-size:14px}}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px var(--display);letter-spacing:-.02em}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;font-size:14px;font-weight:500;color:var(--sub)}
+.pill{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500}
+@media(max-width:640px){.links{gap:4px 18px}.links a:not(.pill){padding:10px 0}}
 </style>
-<nav aria-label="Main">
-  <a class="mark" href="#top">Archangel</a>
-  <ul>
-    <li><a href="#how">How it works</a></li>
-    <li><a href="#who">Who it's for</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<header>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0E1014"/><path d="M8 20.5L14 7.5L20 20.5" fill="none" stroke="#F3F2EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 16H18.5" fill="none" stroke="#FF5B1F" stroke-width="2.2" stroke-linecap="round"/></svg>
+    Archangel
+  </a>
+  <div class="links">
+    <a href="#how">How it works</a>
+    <a href="#who">Who it's for</a>
+    <a href="#pilot">Pilot</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="mailto:contact@aboverails.com?subject=Archangel%20pilot">Join the pilot</a>
+  </div>
 </nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,52px);max-width:16ch}
-.hero .lead{font-size:17px;margin-top:20px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.status{margin-top:24px;font-size:14px;display:flex;gap:10px;align-items:baseline}
-.status b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}
-.art svg{width:100%;height:auto;display:block}
-.art text{font-family:Inter,sans-serif;fill:var(--ink)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
+.hero{padding-top:clamp(48px,6vw,88px);padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:56px 64px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:28px}
+.status{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:500;color:var(--sub)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-size:clamp(40px,4.6vw,66px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.hero-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--body);max-width:34em;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:4px}
+.cta{display:flex;align-items:center;gap:10px;min-height:52px;font-size:16px;font-weight:500}
+.cta.main{padding:0 24px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.ticks{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:24px;border-top:1px solid var(--line)}
+.ticks span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text2)}
+.ticks svg{flex:none}
+.fine{font-size:13px;line-height:1.5;color:var(--muted)}
 </style>
-<header class="band" id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>A check that crosses every border a payment does</h1>
-      <p class="lead">Archangel is a proposed checking layer above the world's payment rails. Before money moves, it asks at each border on the route whether anyone has a reason to stop it, and brings back one answer. Answers travel between institutions. Customer records never do.</p>
-      <div class="cta">
-        <a class="btn main" href="mailto:contact@aboverails.com">Talk to us</a>
-        <a class="btn" href="#how">How it works</a>
+<div class="hero" id="top">
+<div class="hero-grid">
+
+<div class="hero-copy">
+  <span class="status"><span class="dot"></span>Concept stage · First pilot corridor forming</span>
+  <h1>A check that crosses every border a payment does.</h1>
+  <p class="hero-lead">Archangel is a proposed checking layer above the world's payment rails. Before money moves, it asks every border on the route whether to stop it, and sends back one answer. Answers travel between institutions. Customer records stay where they are.</p>
+  <div class="ctas">
+    <a class="cta main" href="mailto:contact@aboverails.com?subject=Archangel%20pilot">Join the pilot conversation<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="cta" href="#how">See how a check works<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="ticks">
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1E6B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Answers, not records</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1E6B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Every hop logged for audit</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1E6B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rail-neutral by design</span>
+  </div>
+  <p class="fine">Developed by CompliX (DiligX Ltd), registered in England and Wales.</p>
+</div>
+
+<style>
+.demo{display:flex;flex-direction:column;gap:20px}
+.stage{position:relative;perspective:1800px;touch-action:pan-y}
+.tilt{position:relative;padding:88px 40px 0 0;transform-style:preserve-3d;transform:rotateY(calc(var(--rot-y,-9deg) + var(--tz,0deg))) rotateX(calc(var(--rot-x,4deg) + var(--ty,0deg)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.corridor{position:absolute;right:0;top:0;width:min(270px,70%);padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 2px rgba(14,16,20,.05),0 16px 32px -16px rgba(14,16,20,.18);transform:translateZ(-70px);display:flex;flex-direction:column;gap:12px}
+.route{display:flex;align-items:center;gap:6px;font:500 12px var(--mono)}
+.route b{font-weight:500;padding:3px 7px;border-radius:6px;background:var(--paper)}
+.route i{flex:1;height:1px;background:#CFCCC3}
+.card{position:relative;border-radius:16px;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 2px rgba(14,16,20,.06),0 32px 64px -24px rgba(14,16,20,.28);overflow:hidden;transform:translateZ(0);display:flex;flex-direction:column}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:18px 20px;border-bottom:1px solid #EDEBE6}
+.card-head .mono{font-size:11px}
+.card-title{display:flex;flex-direction:column;gap:4px}
+.card-title strong{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+.tags span{padding:5px 9px;border-radius:6px;background:var(--paper)}
+.hops{margin:0;padding:8px 0;list-style:none;display:flex;flex-direction:column}
+.hops li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 20px}
+.hops li:not(:last-child)::after{content:"";position:absolute;left:36px;top:44px;bottom:-12px;width:1px;background:var(--line2)}
+.num{position:relative;z-index:1;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line2);font:500 12px var(--mono)}
+.hop{display:flex;flex-direction:column;gap:2px}
+.hop strong{font-size:15px;font-weight:500}
+.hop strong span{font-weight:400;color:var(--muted)}
+.hop small{font-size:13px;line-height:1.4;color:var(--muted)}
+.chip{display:flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;border:1px solid;font-size:12px;font-weight:600}
+.ar-anim{animation:ar-in .45s cubic-bezier(.2,.7,.2,1) both}
+.answer{padding:18px 20px 20px;border-top:1px solid;display:flex;flex-direction:column;gap:10px}
+.answer .mono{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:inherit}
+.answer strong{font:600 24px var(--display);letter-spacing:-.02em}
+.answer div{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45;color:var(--text2)}
+.picker{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.picker>span{font-size:14px;color:var(--muted)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--sub);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.tilt{--rot-y:0deg;--rot-x:0deg;padding-right:12px}}
+</style>
+<div class="demo">
+  <div class="stage" id="stage">
+    <div class="tilt">
+      <div class="corridor" aria-hidden="true">
+        <span class="mono" style="font-size:11px">Pilot corridor</span>
+        <div class="route"><b>GB</b><i></i><b>EU</b><i></i><b>MENA</b><i></i><b>AE</b></div>
       </div>
-      <p class="status soft"><b></b>Concept stage: looking for regulators, payment networks and firms for a first pilot corridor.</p>
-    </div>
-    <div class="art">
-      <svg viewBox="0 0 480 336" role="img" aria-label="One payment changes rails twice on its way across two borders. Archangel sits above the rails and checks it at each border.">
-        <rect x="12" y="24" width="456" height="58" rx="29" fill="var(--pink)" fill-opacity=".13" stroke="var(--pink)" stroke-width="2"/>
-        <text x="36" y="60" font-size="19" font-weight="600">Archangel</text>
-        <g stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6">
-          <line x1="230" y1="96" x2="230" y2="300"/><line x1="350" y1="96" x2="350" y2="300"/>
-        </g>
-        <text x="236" y="112" font-size="14" fill-opacity=".7">border</text>
-        <text x="356" y="112" font-size="14" fill-opacity=".7">border</text>
-        <g><line x1="112" y1="140" x2="468" y2="140" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="137" x2="468" y2="137" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="143" x2="468" y2="143" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="186" x2="468" y2="186" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="183" x2="468" y2="183" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="189" x2="468" y2="189" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="232" x2="468" y2="232" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="229" x2="468" y2="229" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="235" x2="468" y2="235" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="278" x2="468" y2="278" stroke="var(--ink)" stroke-opacity=".22" stroke-width="14" stroke-dasharray="2 12"/><line x1="112" y1="275" x2="468" y2="275" stroke="var(--ink)" stroke-width="1.6"/><line x1="112" y1="281" x2="468" y2="281" stroke="var(--ink)" stroke-width="1.6"/></g>
-        <g font-size="15" font-weight="600">
-          <text x="12" y="145">Wire</text><text x="12" y="191">Card</text><text x="12" y="237">Instant</text><text x="12" y="283">Remittance</text>
-        </g>
-        <path d="M112 232H222L246 140H342L366 278H452" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M452 270l14 8-14 8z" fill="var(--pink)"/>
-        <circle cx="112" cy="232" r="7" fill="var(--pink)"/>
-        <g stroke="var(--pink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round">
-          <line x1="230" y1="66" x2="230" y2="226"/><line x1="350" y1="66" x2="350" y2="134"/>
-        </g>
-        <g>
-          <circle cx="230" cy="53" r="12" fill="var(--pink)"/><path d="M224 53l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="350" cy="53" r="12" fill="var(--pink)"/><path d="M344 53l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-        <text x="248" y="58" font-size="14">release</text><text x="368" y="58" font-size="14">release</text>
-        <text x="112" y="324" font-size="14" fill-opacity=".75">One payment, three rails, two checks</text>
-      </svg>
+      <div class="card" role="group" aria-label="Illustrative example of one Archangel check from GB to AE">
+        <div class="card-head">
+          <div class="card-title"><span class="mono">Payment check · Illustrative</span><strong>GB → AE</strong></div>
+          <div class="tags"><span>Wire</span><span>5 hops</span></div>
+        </div>
+        <ol class="hops" id="hops"><li><span class="num">01</span><div class="hop"><strong>Sending firm <span>· GB</span></strong><small class="ar-anim" style="animation-delay:0.06s">Customer score in normal range</small></div><span class="chip ar-anim" style="color:#1E6B45;background:#E7F3EC;border-color:#CBE5D5;animation-delay:0.06s"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear</span></li><li><span class="num">02</span><div class="hop"><strong>National hub <span>· GB</span></strong><small class="ar-anim" style="animation-delay:0.18s">No domestic fraud or mule flags</small></div><span class="chip ar-anim" style="color:#1E6B45;background:#E7F3EC;border-color:#CBE5D5;animation-delay:0.18s"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear</span></li><li><span class="num">03</span><div class="hop"><strong>Regional hubs <span>· EU → MENA</span></strong><small class="ar-anim" style="animation-delay:0.30s">Account pattern seen on another corridor</small></div><span class="chip ar-anim" style="color:#8A5A00;background:#FBF1DC;border-color:#F0DDB0;animation-delay:0.30s"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="9.2" r="0.95" fill="currentColor"/></svg>Flag</span></li><li><span class="num">04</span><div class="hop"><strong>National hub <span>· AE</span></strong><small class="ar-anim" style="animation-delay:0.42s">No local flags</small></div><span class="chip ar-anim" style="color:#1E6B45;background:#E7F3EC;border-color:#CBE5D5;animation-delay:0.42s"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear</span></li><li><span class="num">05</span><div class="hop"><strong>Receiving firm <span>· AE</span></strong><small class="ar-anim" style="animation-delay:0.54s">Account exists, but the name doesn't match</small></div><span class="chip ar-anim" style="color:#8A5A00;background:#FBF1DC;border-color:#F0DDB0;animation-delay:0.54s"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="9.2" r="0.95" fill="currentColor"/></svg>Flag</span></li></ol>
+        <div id="answer" aria-live="polite"><div class="answer ar-anim" style="color:#8A5A00;background:#FBF1DC;border-color:#F0DDB0;animation-delay:0.72s"><span class="mono"><span>Answer</span><span>Back to sending firm</span></span><strong>Hold for review</strong><div><span>Payee name doesn't match the account holder</span><span>Account pattern seen on another corridor</span></div></div></div>
+      </div>
     </div>
   </div>
+  <div class="picker">
+    <span>Show the answer for</span>
+    <div class="seg" role="group" aria-label="Choose an outcome">
+      <button type="button" id="pick-r" data-k="r" aria-pressed="false">Release</button>
+      <button type="button" id="pick-h" data-k="h" aria-pressed="true">Hold</button>
+      <button type="button" id="pick-s" data-k="s" aria-pressed="false">Stop</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<style>
+.layer{margin-top:clamp(64px,7vw,96px)}
+.layer-head{display:flex;align-items:center;gap:16px}
+.layer-head .mono{color:var(--ink);white-space:nowrap}
+.layer-head i{flex:1;height:2px;background:var(--accent)}
+.rails{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0 24px}
+.rails div{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
+.rails div::before{content:"";height:1px;background:#CFCCC3}
+.rails p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px;font-weight:500}
+.rails .mono{font-size:11px}
+</style>
+<div class="layer">
+  <div class="layer-head"><span class="mono">Archangel check layer</span><i></i></div>
+  <div class="rails">
+    <div><p>Wire<span class="mono">Rail</span></p></div>
+    <div><p>Card<span class="mono">Rail</span></p></div>
+    <div><p>Instant<span class="mono">Rail</span></p></div>
+    <div><p>Remittance<span class="mono">Rail</span></p></div>
+  </div>
+</div>
+</div>
+</div>
 </header>
 
+<main>
+
 <style>
-.gap{background:var(--ink);color:var(--bg)}
-.fig{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;margin-top:28px;padding-bottom:28px;border-bottom:1px solid currentColor}
-.fig strong{font:500 clamp(44px,7vw,80px)/1 "Space Grotesk",sans-serif;color:var(--pink)}
-.fig p{font-size:17px;max-width:40ch}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
-.three p{margin-top:10px}
-.close{margin-top:36px;font-size:18px;max-width:60ch}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.problem{background:var(--paper)}
+.stats{border-top:1px solid var(--ink);padding-top:32px;display:flex;flex-direction:column;gap:28px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
+.stat{display:flex;flex-direction:column;gap:12px}
+.stat strong{font:500 clamp(48px,5vw,72px)/1 var(--display);letter-spacing:-.04em}
+.stat span{font-size:17px;line-height:1.5;color:var(--body)}
+.src{font:12px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.src a{text-decoration:underline;text-underline-offset:3px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:40px}
+.gaps div{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.gaps h3{font-size:23px;line-height:1.2;letter-spacing:-.02em}
+.gaps p{font-size:16px;line-height:1.55;color:var(--body)}
+.weak{display:flex;flex-wrap:wrap;gap:16px 48px;border-top:1px solid var(--ink);padding-top:28px}
+.weak .mono{flex:1 1 160px;color:#B83C0B;padding-top:6px}
+.weak p{flex:999 1 480px;font:500 clamp(20px,1.8vw,24px)/1.4 var(--display);letter-spacing:-.01em;text-wrap:pretty}
 </style>
-<section class="band gap" aria-labelledby="gap-h">
-  <div class="wrap">
-    <h2 id="gap-h">Every check stops at a border. Criminals cross there.</h2>
-    <div class="fig">
-      <strong>USD 2–5 trillion</strong>
-      <p>is laundered each year, and only about 1% is seized, according to the <a href="https://www.bis.org/innovation_hub/projects/posters/IH-project-AURORA_PHASE_2.pdf">BIS Innovation Hub</a>.</p>
+<section class="sec problem" aria-labelledby="problem-h">
+<div class="wrap">
+  <div class="label"><span class="mono">01 — The problem</span></div>
+  <div class="body" style="gap:64px">
+    <h2 id="problem-h">Money laundering crosses borders. The checks mostly don't.</h2>
+    <div class="stats">
+      <div class="stat-row">
+        <div class="stat"><strong>USD 2–5 trn</strong><span>laundered every year</span></div>
+        <div class="stat"><strong>~1%</strong><span>of that is ever seized</span></div>
+      </div>
+      <span class="src">Source: <a href="https://www.bis.org/innovation_hub/projects/posters/IH-project-AURORA_PHASE_2.pdf">BIS Innovation Hub, Project Aurora</a></span>
     </div>
-    <div class="three">
-      <div><h3>Name checks are domestic</h3><p>Checking the recipient's name against the account works well inside one country's scheme. Across borders, checking a payment before it moves is still rare.</p></div>
-      <div><h3>Intelligence sharing is national</h3><p>Countries are building platforms where firms share red flags on suspect accounts. Those platforms rarely talk to each other.</p></div>
-      <div><h3>Each network sees only itself</h3><p>Card networks, wire messaging and instant payment schemes each score their own traffic. Money that changes rails leaves its trail in pieces.</p></div>
+    <div class="gaps">
+      <div><span class="mono">Gap 01</span><h3>Name checks stop at the border.</h3><p>Payee and name checks run inside one country. A payment that leaves the country leaves that protection behind.</p></div>
+      <div><span class="mono">Gap 02</span><h3>Intelligence is shared nationally.</h3><p>Fraud and mule data is pooled country by country. An account flagged in one country can look clean from the next.</p></div>
+      <div><span class="mono">Gap 03</span><h3>Each network sees only its own traffic.</h3><p>Card, wire, instant and remittance networks each watch their own lane. Money that changes rail leaves its history behind.</p></div>
     </div>
-    <p class="close">The weakest link is often a smaller payment, e-money or remittance firm, outside the bank groups where intelligence is pooled. That is where criminals route money.</p>
+    <div class="weak">
+      <span class="mono">Weakest link</span>
+      <p>Smaller payment, e-money and remittance firms are often where laundered money gets in, and they're the least likely to see the intelligence that large banks share.</p>
+    </div>
   </div>
+</div>
 </section>
 
 <style>
-.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
-.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 20px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;margin-bottom:12px}
-.steps li.end::before{background:var(--pink);color:#fff}
-.steps h3{font-size:17px}
-.steps p{margin-top:6px;font-size:15px}
-.answer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;font-size:17px}
-.pill{border-radius:999px;padding:6px 14px;font-weight:600;border:2px solid var(--ink)}
-.pill.go{background:var(--ink);color:var(--bg)}
-.pill.stop{background:var(--pink);border-color:var(--pink);color:#fff}
-@media(max-width:980px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:8px;padding:16px}.steps li::before{grid-row:span 2;margin:0}}
+.how{background:var(--paper2)}
+.how-intro{display:flex;flex-direction:column;gap:20px}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));gap:32px 0}
+.steps li{display:flex;flex-direction:column;gap:14px;padding-right:20px}
+.rule{display:flex;align-items:center;margin-right:-20px}
+.rule::before{content:"";width:14px;height:14px;background:var(--ink);flex:none}
+.rule::after{content:"";flex:1;height:1px;background:var(--ink)}
+.steps li:last-child .rule{margin-right:0}
+.steps li:last-child .rule::before{background:var(--accent);outline:1px solid var(--ink)}
+.steps li:last-child .rule::after{display:none}
+.steps h3{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.steps p{font-size:15px;line-height:1.55;color:var(--body)}
+.back{display:flex;flex-direction:column;gap:20px}
+.back-head{display:flex;align-items:center;gap:12px}
+.back-head i{flex:1;border-top:1px dashed var(--ink)}
+.back-head .mono{color:var(--ink);white-space:nowrap}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.outcome{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--bar);padding:24px;display:flex;flex-direction:column;gap:10px}
+.outcome .mono{color:var(--tone)}
+.outcome strong{font:600 24px var(--display);letter-spacing:-.02em}
+.outcome p{font-size:15px;line-height:1.55;color:var(--body)}
 </style>
-<section class="band" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <h2 id="how-h">A check follows the payment out and brings one answer back</h2>
-    <p class="soft" style="margin-top:16px;font-size:17px">It runs in the moments before a payment is released, and is designed to answer within the payment's own time limit.</p>
+<section class="sec how" id="how" aria-labelledby="how-h">
+<div class="wrap">
+  <div class="label"><span class="mono">02 — How a check works</span></div>
+  <div class="body">
+    <div class="how-intro">
+      <h2 id="how-h">Five hops out. One answer back.</h2>
+      <p class="lead">The check follows the payment's own route. Each hop adds what it knows, as a score. Nobody hands over a customer record.</p>
+    </div>
     <ol class="steps">
-      <li><h3>The sending firm asks</h3><p>Should this payment go to this account? It adds its own view of its customer as a score, not a record.</p></li>
-      <li><h3>Its country adds what it knows</h3><p>A national hub adds name checks and domestic fraud and mule flags.</p></li>
-      <li><h3>Regional hubs carry it across</h3><p>They route the question to the destination country and add patterns seen on other corridors.</p></li>
-      <li><h3>The destination country adds its view</h3><p>Its national hub adds local flags, then asks the receiving firm.</p></li>
-      <li class="end"><h3>The receiving firm answers</h3><p>Does the account exist, does the name match, does it behave like a mule account?</p></li>
+      <li><span class="rule"></span><span class="mono">Hop 01 · Origin</span><h3>Sending firm</h3><p>Asks whether this payment should go to this account, and adds its own customer view as a score.</p></li>
+      <li><span class="rule"></span><span class="mono">Hop 02 · Origin</span><h3>National hub</h3><p>Adds name checks and domestic fraud and mule flags.</p></li>
+      <li><span class="rule"></span><span class="mono">Hop 03 · Across</span><h3>Regional hubs</h3><p>Carry the question to the destination country and add patterns seen on other corridors.</p></li>
+      <li><span class="rule"></span><span class="mono">Hop 04 · Destination</span><h3>National hub</h3><p>Adds local flags, then puts the question to the receiving firm.</p></li>
+      <li><span class="rule"></span><span class="mono">Hop 05 · Destination</span><h3>Receiving firm</h3><p>Confirms the account exists, whether the name matches, and whether it looks like a mule.</p></li>
     </ol>
-    <div class="answer"><span>The answer comes back as</span><span class="pill go">release</span><span class="pill">hold for review</span><span class="pill stop">stop</span><span>with reasons the firm can act on.</span></div>
-  </div>
-</section>
-
-<style>
-.rules{background:var(--card);border-block:1px solid var(--line)}
-.rules dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 32px;margin:32px 0 0}
-.rules dt{font:500 21px/1.2 "Space Grotesk",sans-serif}
-.rules dd{margin:8px 0 0}
-</style>
-<section class="band rules" aria-labelledby="rules-h">
-  <div class="wrap">
-    <h2 id="rules-h">Six rules Archangel is built on</h2>
-    <dl>
-      <div><dt>Rail-neutral</dt><dd>The same check whatever carries the money: wire, card network, instant payment or remittance. A payment that changes rails keeps one reference.</dd></div>
-      <div><dt>Answers, not records</dt><dd>Firms answer questions with scores. Customer records stay with the firm that holds them.</dd></div>
-      <div><dt>Open to smaller firms</dt><dd>Payment, e-money and remittance firms join on the same terms as banks.</dd></div>
-      <div><dt>Auditable at every step</dt><dd>Every question and answer is logged, so a regulator can see why a payment was held.</dd></div>
-      <div><dt>Fair by design</dt><dd>Scores rest on accounts and behaviour, never nationality or corridor alone. False-positive rates are published.</dd></div>
-      <div><dt>Adds to existing duties</dt><dd>Each firm keeps its own anti-money-laundering obligations. Archangel gives it better information, not cover.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<style>
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.who article{border-top:4px solid var(--ink);padding-top:16px}
-.who article:first-child{border-color:var(--pink)}
-.who p{margin-top:10px}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="who" aria-labelledby="who-h">
-  <div class="wrap">
-    <h2 id="who-h">Built for the people who have to make cross-border payments safe</h2>
-    <div class="who">
-      <article><h3>Regulators</h3><p>A working route to the cross-border recipient checks and fraud sharing that existing rules already ask for. FATF's revised standard on payment transparency expects tools such as recipient verification by the end of 2030 (<a href="https://www.fatf-gafi.org/en/publications/Fatfrecommendations/update-Recommendation-16-payment-transparency-june-2025.html">FATF</a>).</p></article>
-      <article><h3>Payment networks</h3><p>Your risk signals reach the legs of a payment you cannot see today, and are paid for when used. Archangel never sells a competing score.</p></article>
-      <article><h3>Payment firms</h3><p>The protection the largest banks share among themselves, open to payment, e-money and remittance firms. Better evidence when a scam claim is disputed.</p></article>
+    <div class="back">
+      <div class="back-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" stroke="#0E1014" stroke-width="1.5"/></svg>
+        <i></i><span class="mono">One answer back, with reasons</span>
+      </div>
+      <div class="outcomes">
+        <div class="outcome" style="--bar:#2E8A5B;--tone:#1E6B45"><span class="mono">Release</span><strong>The payment goes.</strong><p>No hop on the route raised a concern.</p></div>
+        <div class="outcome" style="--bar:#E0A030;--tone:#8A5A00"><span class="mono">Hold</span><strong>Paused for review.</strong><p>The firm sees which hop raised what, and why.</p></div>
+        <div class="outcome" style="--bar:#B83C0B;--tone:#B83C0B"><span class="mono">Stop</span><strong>The payment is stopped.</strong><p>With its reasons attached and logged for audit.</p></div>
+      </div>
     </div>
   </div>
+</div>
 </section>
 
 <style>
-.now{background:var(--card);border-top:1px solid var(--line)}
-.now .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
-.now .grid p{margin-top:8px}
-@media(max-width:760px){.now .grid{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--paper)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid6 div{background:var(--paper);padding:32px;display:flex;flex-direction:column;gap:14px}
+.grid6 .mono{text-transform:none}
+.grid6 h3{font-size:23px;letter-spacing:-.02em}
+.grid6 p{font-size:16px;line-height:1.55;color:var(--body)}
 </style>
-<section class="band now" aria-labelledby="now-h">
-  <div class="wrap">
-    <h2 id="now-h">Starting with one corridor</h2>
-    <div class="grid">
-      <div><h3>The pilot</h3><p>One corridor, two regulators and a closed group of firms, free for firms to join. It runs in three stages: synthetic data first, then checks on live payments that firms do not yet act on, then live running. Results are published, whatever they show.</p></div>
-      <div><h3>Governance</h3><p>An independent scheme company will own the rules. No participant may control it, and regulators are invited to observe.</p></div>
-      <div><h3>Founding technology partner</h3><p><a href="https://www.complix.co.uk">CompliX</a>, a financial crime intelligence platform for payment, e-money and remittance firms, is building the first version.</p></div>
+<section class="sec rules" aria-labelledby="rules-h">
+<div class="wrap">
+  <div class="label"><span class="mono">03 — Design rules</span></div>
+  <div class="body">
+    <h2 id="rules-h">Six rules, written into the scheme.</h2>
+    <div class="grid6">
+      <div><span class="mono">01</span><h3>Rail-neutral</h3><p>The same check runs whatever carries the money, and a payment keeps one reference across rails.</p></div>
+      <div><span class="mono">02</span><h3>Answers, not records</h3><p>Firms share scores. Customer records stay with the firm that holds them.</p></div>
+      <div><span class="mono">03</span><h3>Open to smaller firms</h3><p>Payment, e-money and remittance firms join on the same terms as banks.</p></div>
+      <div><span class="mono">04</span><h3>Auditable at every hop</h3><p>Every question and answer is logged, so a regulator can see exactly why a payment was held.</p></div>
+      <div><span class="mono">05</span><h3>Fair by design</h3><p>Scores rest on accounts and behaviour, never nationality or corridor alone. False-positive rates are published.</p></div>
+      <div><span class="mono">06</span><h3>Adds to existing duties</h3><p>Firms keep their own anti-money-laundering obligations. Archangel gives them better information, not cover.</p></div>
     </div>
   </div>
+</div>
 </section>
 
 <style>
-.contact{background:var(--pink);color:#fff}
-.contact h2{max-width:24ch}
-.contact .mail{display:inline-block;margin-top:24px;font:500 clamp(24px,4vw,40px)/1.1 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
-.contact p{margin-top:14px;font-size:17px}
-.contact a:focus-visible{outline-color:#fff}
+.who{background:var(--ink);color:var(--paper)}
+.who .label .mono{color:#9A9EA6}
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:48px 40px}
+.parties div{display:flex;flex-direction:column;gap:18px;border-top:1px solid #3A3F48;padding-top:24px}
+.parties h3{font-size:30px;letter-spacing:-.025em}
+.parties p{font-size:17px;line-height:1.55;color:#C9CCD2;flex-grow:1}
+.parties .ref{font:12px var(--mono);letter-spacing:.04em;color:#9A9EA6}
+.parties .ref a{text-decoration:underline;text-underline-offset:3px}
+.parties .go{font-size:15px;font-weight:600;color:var(--accent)}
 </style>
-<section class="band contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <h2 id="contact-h">Interested in the first pilot?</h2>
-    <p>Regulators, payment networks and payment firms can write to us at:</p>
+<section class="sec who" id="who" aria-labelledby="who-h">
+<div class="wrap">
+  <div class="label"><span class="mono">04 — Who it's for</span></div>
+  <div class="body">
+    <h2 id="who-h">One check. Three parties who need it.</h2>
+    <div class="parties">
+      <div>
+        <h3>Regulators</h3>
+        <p>A working route to what existing rules already ask for: cross-border recipient checks and fraud-data sharing.</p>
+        <span class="ref">Ref: <a href="https://www.fatf-gafi.org/en/publications/Fatfrecommendations/update-Recommendation-16-payment-transparency-june-2025.html">FATF Recommendation 16, payment transparency</a></span>
+        <a class="go" href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20regulator">Talk to us as a regulator →</a>
+      </div>
+      <div>
+        <h3>Payment networks</h3>
+        <p>Your risk signals reach payment legs you can't see today, and you're paid when they're used. Archangel doesn't sell a competing score.</p>
+        <span class="ref">Card, wire, instant and remittance</span>
+        <a class="go" href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20payment%20network">Talk to us as a network →</a>
+      </div>
+      <div>
+        <h3>Payment firms</h3>
+        <p>The protection the largest banks share, opened to payment, e-money and remittance firms. And better evidence when a scam claim is disputed.</p>
+        <span class="ref">EMIs, PSPs, remittance, challenger banks</span>
+        <a class="go" href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20payment%20firm">Talk to us as a payment firm →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.pilot{background:var(--paper)}
+.stages{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px 0}
+.stages li{display:flex;flex-direction:column;gap:14px;padding-right:32px}
+.stages .rule{margin-right:-32px}
+.stages .rule::before{background:transparent;border:1.5px solid var(--ink)}
+.stages li:last-child .rule{margin-right:0}
+.stages li:last-child .rule::before{background:var(--ink);border:0}
+.stages li:last-child .rule::after{display:none}
+.stages h3{font-size:26px;letter-spacing:-.02em}
+.stages p{font-size:16px;line-height:1.55;color:var(--body)}
+.results{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-top:1px solid var(--line);padding-top:24px;font-size:18px;line-height:1.5}
+.owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.owners div{background:var(--paper2);padding:28px;display:flex;flex-direction:column;gap:12px}
+.owners strong{font:500 24px/1.3 var(--display);letter-spacing:-.015em}
+</style>
+<section class="sec pilot" id="pilot" aria-labelledby="pilot-h">
+<div class="wrap">
+  <div class="label"><span class="mono">05 — Pilot and governance</span></div>
+  <div class="body">
+    <h2 id="pilot-h">One corridor. Two regulators. Three stages.</h2>
+    <ol class="stages">
+      <li><span class="rule"></span><span class="mono">Stage 1</span><h3>Synthetic</h3><p>The full route runs on generated payments. No real customer data.</p></li>
+      <li><span class="rule"></span><span class="mono">Stage 2</span><h3>Shadow</h3><p>Checks run on live payments. Firms see the answers but don't act on them yet.</p></li>
+      <li><span class="rule"></span><span class="mono">Stage 3</span><h3>Live</h3><p>Firms act on the answers: release, hold or stop.</p></li>
+    </ol>
+    <p class="results"><span class="mono">Results</span><span>Published after every stage, whatever they show.</span></p>
+    <div class="owners">
+      <div><span class="mono">Who owns the rules</span><strong>An independent scheme company.</strong></div>
+      <div><span class="mono">Who builds it</span><strong>CompliX, as founding technology partner.</strong></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.contact{background:var(--accent);color:var(--ink)}
+.contact .label{padding-top:16px}
+.contact .label .mono{color:inherit}
+.contact .body{gap:32px}
+.contact h2{font-size:clamp(44px,6vw,88px);line-height:.98;letter-spacing:-.04em}
+.contact .ask{font-size:20px;line-height:1.5;max-width:32em}
+.mail{font:600 clamp(26px,3vw,40px) var(--display);letter-spacing:-.02em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.roles{display:flex;flex-wrap:wrap;gap:12px}
+.roles a{display:flex;align-items:center;min-height:52px;padding:0 22px;border-radius:4px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:500}
+.contact a:focus-visible{outline-color:var(--ink)}
+</style>
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+<div class="wrap">
+  <div class="label"><span class="mono">06 — Contact</span></div>
+  <div class="body">
+    <h2 id="contact-h">Help choose the first corridor.</h2>
+    <p class="ask">We're talking to regulators, payment networks and payment firms about a closed pilot. If you'd like a say in how it runs, write to us.</p>
     <a class="mail" href="mailto:contact@aboverails.com">contact@aboverails.com</a>
+    <div class="roles">
+      <a href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20regulator">I'm a regulator</a>
+      <a href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20payment%20network">I run a payment network</a>
+      <a href="mailto:contact@aboverails.com?subject=Archangel%20%E2%80%94%20payment%20firm">I'm a payment firm</a>
+    </div>
   </div>
+</div>
 </section>
 
+</main>
+
 <style>
-footer{padding:28px max(5vw,16px);font-size:14px}
-footer p{max-width:90ch}
-footer p+p{margin-top:8px}
+footer{background:var(--ink);color:#C9CCD2;padding-block:64px 48px}
+footer>.wrap{display:flex;flex-direction:column;gap:48px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.foot-brand{display:flex;flex-direction:column;gap:12px;font-size:15px}
+footer .brand{color:var(--paper);gap:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500}
+.legal{border-top:1px solid #2A2E36;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 48px;font-size:13px;line-height:1.6;color:#9A9EA6}
+.legal p{max-width:60em}
 </style>
 <footer>
-  <div class="wrap">
-    <p>Archangel is being developed by DiligX Ltd, trading as CompliX. Registered in England and Wales, company number 17152657. Registered office: Royal Institution, 24 Colquitt Street, Liverpool, L1 4DE.</p>
-    <p class="soft">© 2026 DiligX Ltd.</p>
+<div class="wrap">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#F3F2EE"/><path d="M8 20.5L14 7.5L20 20.5" fill="none" stroke="#0E1014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 16H18.5" fill="none" stroke="#FF5B1F" stroke-width="2.2" stroke-linecap="round"/></svg>Archangel</span>
+      <span>A checking layer above the world's payment rails.</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#who">Who it's for</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+  <div class="legal">
+    <p>Archangel is developed by DiligX Ltd, trading as CompliX. Registered in England and Wales, company number 17152657. Registered office: Royal Institution, 24 Colquitt Street, Liverpool, L1 4DE.</p>
+    <span>© 2026 DiligX Ltd</span>
+  </div>
+</div>
 </footer>
 
+<script>
+{
+  /*render-start*/
+  const TONE = {
+    c: { fg: '#1E6B45', bg: '#E7F3EC', bd: '#CBE5D5' },
+    h: { fg: '#8A5A00', bg: '#FBF1DC', bd: '#F0DDB0' },
+    s: { fg: '#A3261B', bg: '#FBE7E4', bd: '#F2C9C3' }
+  };
+  const ANSWERS = {
+    r: { label: 'Release', tone: TONE.c, reasons: ['Name matches the account holder', 'No flags at any hop'] },
+    h: { label: 'Hold for review', tone: TONE.h, reasons: ["Payee name doesn't match the account holder", 'Account pattern seen on another corridor'] },
+    s: { label: 'Stop', tone: TONE.s, reasons: ['Account reported to the local fraud database', 'Behaviour matches a mule account'] }
+  };
+  const FLAGGED = { r: [], h: [3, 5], s: [3, 4, 5] };
+  const HOPS = [
+    { i: 1, place: 'GB', name: 'Sending firm', f: { r: 'Customer score in normal range', h: 'Customer score in normal range', s: 'Customer score in normal range' } },
+    { i: 2, place: 'GB', name: 'National hub', f: { r: 'No domestic fraud or mule flags', h: 'No domestic fraud or mule flags', s: 'No domestic fraud or mule flags' } },
+    { i: 3, place: 'EU → MENA', name: 'Regional hubs', f: { r: 'No matching patterns on other corridors', h: 'Account pattern seen on another corridor', s: 'Account pattern seen on several corridors' } },
+    { i: 4, place: 'AE', name: 'National hub', f: { r: 'No local flags', h: 'No local flags', s: 'Account reported to the local fraud database' } },
+    { i: 5, place: 'AE', name: 'Receiving firm', f: { r: 'Account exists and the name matches', h: "Account exists, but the name doesn't match", s: 'Account behaviour matches a mule' } }
+  ];
+  const ICON_OK = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_FLAG = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="9.2" r="0.95" fill="currentColor"/></svg>';
+  const delay = s => `animation-delay:${s.toFixed(2)}s`;
+  const hopsHTML = k => HOPS.map((h, n) => {
+    const flag = FLAGGED[k].includes(h.i);
+    const t = flag ? TONE[k] : TONE.c;
+    return `<li><span class="num">0${h.i}</span>` +
+      `<div class="hop"><strong>${h.name} <span>· ${h.place}</span></strong>` +
+      `<small class="ar-anim" style="${delay(0.06 + n * 0.12)}">${h.f[k]}</small></div>` +
+      `<span class="chip ar-anim" style="color:${t.fg};background:${t.bg};border-color:${t.bd};${delay(0.06 + n * 0.12)}">` +
+      `${flag ? ICON_FLAG : ICON_OK}${flag ? 'Flag' : 'Clear'}</span></li>`;
+  }).join('');
+  const answerHTML = k => {
+    const a = ANSWERS[k];
+    return `<div class="answer ar-anim" style="color:${a.tone.fg};background:${a.tone.bg};border-color:${a.tone.bd};${delay(0.72)}">` +
+      `<span class="mono"><span>Answer</span><span>Back to sending firm</span></span>` +
+      `<strong>${a.label}</strong><div>${a.reasons.map(r => `<span>${r}</span>`).join('')}</div></div>`;
+  };
+  /*render-end*/
+
+  const hops = document.getElementById('hops');
+  const answer = document.getElementById('answer');
+  const buttons = document.querySelectorAll('.seg button');
+  const show = k => {
+    hops.innerHTML = hopsHTML(k);
+    answer.innerHTML = answerHTML(k);
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+  };
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+
+  const stage = document.getElementById('stage');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || still.matches) return;
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const px = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+    const py = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+    stage.style.setProperty('--tz', (px * 10).toFixed(2) + 'deg');
+    stage.style.setProperty('--ty', (py * -7).toFixed(2) + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    stage.style.setProperty('--tz', '0deg');
+    stage.style.setProperty('--ty', '0deg');
+  });
+}
+</script>
 </body>
 </html>
